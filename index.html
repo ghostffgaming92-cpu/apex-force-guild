@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ApeX Force Sensi PC</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#05070b;
+  --card:#0c1119;
+  --card2:#101722;
+  --border:#222d3d;
+  --green:#00ffae;
+  --blue:#00c8ff;
+  --text:#f4f7fb;
+  --muted:#8995a7;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 10%,rgba(0,255,174,.12),transparent 28%),
+    radial-gradient(circle at 85% 85%,rgba(0,200,255,.10),transparent 30%),
+    var(--bg);
+}
+
+.container{
+  width:min(1100px,92%);
+  margin:auto;
+}
+
+header{
+  text-align:center;
+  padding:35px 0 25px;
+}
+
+.logo{
+  font-size:clamp(30px,6vw,60px);
+  font-weight:1000;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,var(--green),var(--blue));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.subtitle{
+  margin-top:8px;
+  color:var(--muted);
+}
+
+.premium{
+  display:inline-block;
+  margin-top:15px;
+  padding:7px 15px;
+  border:1px solid rgba(0,255,174,.3);
+  border-radius:30px;
+  color:var(--green);
+  background:rgba(0,255,174,.05);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.panel{
+  background:rgba(12,17,25,.9);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:25px;
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
+}
+
+.section-title{
+  font-size:19px;
+  margin-bottom:18px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+label{
+  font-size:13px;
+  color:#cbd4df;
+  font-weight:bold;
+}
+
+input,select{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#080c13;
+  color:white;
+  outline:none;
+  font-size:14px;
+}
+
+input:focus,select:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(0,255,174,.07);
+}
+
+.range{
+  padding:13px;
+  background:#080c13;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.range-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.range-value{
+  color:var(--green);
+  font-weight:bold;
+}
+
+input[type=range]{
+  padding:0;
+  accent-color:var(--green);
+  border:0;
+  box-shadow:none;
+}
+
+.generate{
+  width:100%;
+  margin-top:22px;
+  padding:16px;
+  border:0;
+  border-radius:13px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:900;
+  color:#00120c;
+  background:linear-gradient(90deg,var(--green),var(--blue));
+  transition:.2s;
+}
+
+.generate:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 35px rgba(0,255,174,.18);
+}
+
+.result{
+  display:none;
+  margin-top:25px;
+}
+
+.result.show{
+  display:block;
+  animation:show .35s ease;
+}
+
+@keyframes show{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.result-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.generated{
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.sensi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.card{
+  padding:19px;
+  text-align:center;
+  border:1px solid var(--border);
+  background:linear-gradient(145deg,#121a26,#080c13);
+  border-radius:15px;
+}
+
+.card small{
+  display:block;
+  color:var(--muted);
+  margin-bottom:9px;
+}
+
+.card strong{
+  font-size:27px;
+}
+
+.card strong::after{
+  content:"";
+  display:block;
+  width:28px;
+  height:2px;
+  background:var(--green);
+  margin:7px auto 0;
+}
+
+.copy-row{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+.btn{
+  flex:1;
+  padding:13px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:#090e16;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.btn:hover{
+  border-color:var(--green);
+}
+
+.info{
+  margin-top:16px;
+  padding:16px;
+  border-radius:13px;
+  background:rgba(0,255,174,.04);
+  border:1px solid rgba(0,255,174,.12);
+  color:#aeb9c8;
+  line-height:1.6;
+  font-size:13px;
+}
+
+footer{
+  text-align:center;
+  padding:30px 0;
+  color:#667286;
+  font-size:12px;
+}
+
+@media(max-width:700px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .full{
+    grid-column:auto;
+  }
+
+  .sensi-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .panel{
+    padding:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+
+    <div class="logo">ApeX Force Sensi</div>
+
+    <div class="subtitle">
+      PC / Emulator Premium Sensitivity Generator
+    </div>
+
+    <div class="premium">
+      ⚡ PC PRO SENSI ENGINE
+    </div>
+
+  </div>
+</header>
+
+
+<main class="container">
+
+<section class="panel">
+
+<h2 class="section-title">🖥️ PC Setup</h2>
+
+<div class="grid">
+
+<div class="field">
+<label>CPU</label>
+<input id="cpu" placeholder="Example: Ryzen 5 4500U">
+</div>
+
+<div class="field">
+<label>RAM</label>
+<select id="ram">
+<option value="4">4 GB</option>
+<option value="8">8 GB</option>
+<option value="16" selected>16 GB</option>
+<option value="32">32 GB+</option>
+</select>
+</div>
+
+<div class="field">
+<label>GPU</label>
+<input id="gpu" placeholder="Example: AMD Radeon">
+</div>
+
+<div class="field">
+<label>Emulator</label>
+<select id="emulator">
+<option value="bluestacks5" selected>BlueStacks 5</option>
+<option value="ldplayer">LDPlayer</option>
+<option value="msi">MSI App Player</option>
+<option value="other">Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>Mouse DPI</label>
+
+<div class="range">
+
+<div class="range-head">
+<span>200</span>
+<span class="range-value" id="dpiText">800</span>
+<span>1600</span>
+</div>
+
+<input
+id="dpi"
+type="range"
+min="200"
+max="1600"
+step="50"
+value="800"
+>
+
+</div>
+</div>
+
+
+<div class="field">
+<label>Mouse Polling Rate</label>
+
+<select id="polling">
+<option value="125">125 Hz</option>
+<option value="250">250 Hz</option>
+<option value="500">500 Hz</option>
+<option value="1000" selected>1000 Hz</option>
+</select>
+
+</div>
+
+
+<div class="field">
+<label>Play Style</label>
+
+<select id="style">
+<option value="onetap">One Tap</option>
+<option value="drag">Drag Headshot</option>
+<option value="rush">Rush</option>
+<option value="balanced" selected>Balanced</option>
+<option value="sniper">Sniper</option>
+</select>
+
+</div>
+
+
+<div class="field">
+<label>Main Gun</label>
+
+<select id="gun">
+<option value="m1887">M1887</option>
+<option value="mp40">MP40</option>
+<option value="deagle">Desert Eagle</option>
+<option value="xm8">XM8</option>
+<option value="sniper">AWM / Sniper</option>
+<option value="mixed" selected>Mixed</option>
+</select>
+
+</div>
+
+
+<div class="field full">
+
+<label>🎯 Aim Speed</label>
+
+<div class="range">
+
+<div class="range-head">
+<span>Control</span>
+<span class="range-value" id="aimText">70%</span>
+<span>Fast</span>
+</div>
+
+<input
+id="aim"
+type="range"
+min="0"
+max="100"
+value="70"
+>
+
+</div>
+
+</div>
+
+</div>
+
+
+<button class="generate" onclick="generate()">
+⚡ GENERATE PC PAID SENSI
+</button>
+
+
+<div class="result" id="result">
+
+<div class="result-head">
+
+<h2>🔥 ApeX PC Configuration</h2>
+
+<span class="generated">
+● GENERATED
+</span>
+
+</div>
+
+
+<div class="sensi-grid">
+
+<div class="card">
+<small>Mouse X</small>
+<strong id="x">--</strong>
+</div>
+
+<div class="card">
+<small>Mouse Y</small>
+<strong id="y">--</strong>
+</div>
+
+<div class="card">
+<small>General</small>
+<strong id="general">--</strong>
+</div>
+
+<div class="card">
+<small>Red Dot</small>
+<strong id="red">--</strong>
+</div>
+
+<div class="card">
+<small>2X Scope</small>
+<strong id="two">--</strong>
+</div>
+
+<div class="card">
+<small>4X Scope</small>
+<strong id="four">--</strong>
+</div>
+
+<div class="card">
+<small>Sniper</small>
+<strong id="sniper">--</strong>
+</div>
+
+<div class="card">
+<small>Free Look</small>
+<strong id="look">--</strong>
+</div>
+
+<div class="card">
+<small>Emulator DPI</small>
+<strong id="emuDpi">--</strong>
+</div>
+
+</div>
+
+
+<div class="info" id="info">
+Your personalized PC configuration will appear here.
+</div>
+
+
+<div class="copy-row">
+
+<button class="btn" onclick="copyConfig()">
+📋 COPY CONFIG
+</button>
+
+<button class="btn" onclick="generate()">
+🔄 REGENERATE
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+© 2026 ApeX Force Sensi • PC Edition
+</footer>
+
+
+<script>
+
+const dpi = document.getElementById("dpi");
+const dpiText = document.getElementById("dpiText");
+
+const aim = document.getElementById("aim");
+const aimText = document.getElementById("aimText");
+
+dpi.addEventListener("input",()=>{
+  dpiText.textContent=dpi.value;
+});
+
+aim.addEventListener("input",()=>{
+  aimText.textContent=aim.value+"%";
+});
+
+
+function clamp(n,min,max){
+  return Math.max(min,Math.min(max,n));
+}
+
+
+function generate(){
+
+  const ram =
+    Number(document.getElementById("ram").value);
+
+  const emulator =
+    document.getElementById("emulator").value;
+
+  const dpiValue =
+    Number(dpi.value);
+
+  const polling =
+    Number(document.getElementById("polling").value);
+
+  const style =
+    document.getElementById("style").value;
+
+  const gun =
+    document.getElementById("gun").value;
+
+  const aimValue =
+    Number(aim.value);
+
+
+  /*
+   PC sensitivity engine
+   These values are starting presets.
+  */
+
+  let x = 1.35;
+  let y = 0.85;
+
+
+  // DPI adjustment
+  if(dpiValue <= 400){
+    x += .15;
+    y += .08;
+  }
+
+  if(dpiValue >= 1000){
+    x -= .10;
+    y -= .06;
+  }
+
+
+  // Polling rate
+  if(polling >= 1000){
+    x += .03;
+  }
+
+  if(polling <= 250){
+    x -= .04;
+  }
+
+
+  // Aim speed
+  x += (aimValue - 50) * .003;
+  y += (aimValue - 50) * .002;
+
+
+  // Style
+  const styles = {
+
+    onetap:[.10,.08],
+
+    drag:[.07,.06],
+
+    rush:[.14,.10],
+
+    balanced:[.03,.02],
+
+    sniper:[-.08,-.10]
+
+  };
+
+  x += styles[style][0];
+  y += styles[style][1];
+
+
+  // Gun
+  const guns = {
+
+    m1887:[.08,.06],
+
+    mp40:[.07,.04],
+
+    deagle:[.05,.04],
+
+    xm8:[.00,.00],
+
+    sniper:[-.08,-.10],
+
+    mixed:[.03,.02]
+
+  };
+
+  x += guns[gun][0];
+  y += guns[gun][1];
+
+
+  // RAM
+  if(ram <= 4){
+    x -= .05;
+    y -= .03;
+  }
+
+  if(ram >= 16){
+    x += .03;
+    y += .02;
+  }
+
+
+  // Round values
+  x = Number(x.toFixed(2));
+  y = Number(y.toFixed(2));
+
+
+  /*
+    In-game sensitivity preset
+  */
+
+  let base = 90;
+
+  base += (aimValue - 50) * .12;
+
+
+  if(style==="onetap"){
+    base += 6;
+  }
+
+  if(style==="drag"){
+    base += 5;
+  }
+
+  if(style==="rush"){
+    base += 8;
+  }
+
+  if(style==="sniper"){
+    base -= 8;
+  }
+
+
+  const general =
+    clamp(base+5,70,100);
+
+  const red =
+    clamp(base+2,65,100);
+
+  const two =
+    clamp(base-2,60,100);
+
+  const four =
+    clamp(base-7,50,100);
+
+  const sniper =
+    clamp(base-25,35,75);
+
+  const look =
+    clamp(base-5,60,100);
+
+
+  /*
+    Emulator DPI recommendation
+  */
+
+  let emulatorDpi = 240;
+
+  if(dpiValue <= 400){
+    emulatorDpi = 240;
+  }
+  else if(dpiValue <= 800){
+    emulatorDpi = 280;
+  }
+  else{
+    emulatorDpi = 320;
+  }
+
+
+  document.getElementById("x").textContent=x;
+  document.getElementById("y").textContent=y;
+
+  document.getElementById("general").textContent=general;
+  document.getElementById("red").textContent=red;
+  document.getElementById("two").textContent=two;
+  document.getElementById("four").textContent=four;
+  document.getElementById("sniper").textContent=sniper;
+  document.getElementById("look").textContent=look;
+  document.getElementById("emuDpi").textContent=emulatorDpi;
+
+
+  let message = "";
+
+  if(style==="onetap"){
+    message =
+    "🎯 One Tap preset: X sensitivity is slightly higher for quick horizontal movement while Y remains controlled for upward drag.";
+  }
+  else if(style==="drag"){
+    message =
+    "🔥 Drag Headshot preset: balanced X/Y values are designed as a starting point for controlled upward drag.";
+  }
+  else if(style==="rush"){
+    message =
+    "⚡ Rush preset: higher X/Y values prioritize fast camera movement in close-range fights.";
+  }
+  else if(style==="sniper"){
+    message =
+    "🎯 Sniper preset: lower Y sensitivity prioritizes controlled vertical movement.";
+  }
+  else{
+    message =
+    "⚙️ Balanced preset: use this as a starting configuration and fine-tune X/Y in your emulator.";
+  }
+
+  document.getElementById("info").textContent=message;
+
+
+  document.getElementById("result")
+    .classList.add("show");
+
+  document.getElementById("result")
+    .scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+}
+
+
+function copyConfig(){
+
+  const config = `
+APEX FORCE SENSI — PC
+
+Mouse DPI: ${dpi.value}
+Polling Rate: ${document.getElementById("polling").value} Hz
+
+Mouse X: ${document.getElementById("x").textContent}
+Mouse Y: ${document.getElementById("y").textContent}
+
+General: ${document.getElementById("general").textContent}
+Red Dot: ${document.getElementById("red").textContent}
+2X Scope: ${document.getElementById("two").textContent}
+4X Scope: ${document.getElementById("four").textContent}
+Sniper: ${document.getElementById("sniper").textContent}
+Free Look: ${document.getElementById("look").textContent}
+
+Emulator DPI: ${document.getElementById("emuDpi").textContent}
+
+Generated by ApeX Force Sensi
+`.trim();
+
+
+  navigator.clipboard.writeText(config)
+    .then(()=>{
+      alert("✅ PC sensitivity copied!");
+    })
+    .catch(()=>{
+      alert("Copy failed. Please copy manually.");
+    });
+
+}
+
+</script>
+
+</body>
+</html>
